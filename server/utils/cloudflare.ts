@@ -4,10 +4,12 @@ import { createError } from 'h3'
 type CloudflareEnv = {
   DB?: any
   TASTE_DB?: any
+  GEMINI_API_KEY?: string
   NVIDIA_API_KEY?: string
   TASTE_INGEST_KEY?: string
   TASTE_EXTENSION_KEY?: string
   TASTE_IOS_KEY?: string
+  TASTE_EKKO_KEY?: string
   TASTE_IMAGES?: any
 }
 
@@ -26,7 +28,7 @@ type CloudflareEnv = {
 // endpoint for both the Chrome extension and the iOS Share Extension. Keeping
 // separate secrets that both open the same door preserves the point of having
 // two — either can be rotated without touching the other.
-type IngestKeyName = 'TASTE_INGEST_KEY' | 'TASTE_EXTENSION_KEY' | 'TASTE_IOS_KEY'
+type IngestKeyName = 'TASTE_INGEST_KEY' | 'TASTE_EXTENSION_KEY' | 'TASTE_IOS_KEY' | 'TASTE_EKKO_KEY'
 
 export const requireIngestKey = (
   event: any,

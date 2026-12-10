@@ -32,6 +32,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     allowedUserEmails: '', // NUXT_ALLOWED_USER_EMAILS (wrangler [vars], comma-separated)
+    ekkoUrl: '', // NUXT_EKKO_URL (wrangler [vars])
+    ekkoKey: '', // NUXT_EKKO_KEY (Worker secret)
   },
 
   typescript: {

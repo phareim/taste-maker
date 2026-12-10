@@ -84,6 +84,45 @@
           </li>
         </ul>
       </section>
+
+      <!-- Cross-store echoes from Ekko — hidden completely when empty -->
+      <section v-if="archiveEchoes.length" class="mt-10">
+        <div class="flex items-baseline justify-between">
+          <MonoLabel dash>Across the archive</MonoLabel>
+          <a
+            href="https://ekko.phareim.no"
+            target="_blank"
+            rel="noopener"
+            class="font-mono text-faint hover:text-ink"
+            style="font-size: 10px; letter-spacing: 0.1em;"
+          >ekko &rarr;</a>
+        </div>
+        <ul class="mt-3 space-y-3">
+          <li
+            v-for="e in archiveEchoes"
+            :key="e.key"
+            class="flex items-start justify-between gap-3 border-b border-rule pb-3"
+          >
+            <div class="min-w-0 flex-1">
+              <span class="block font-mono text-faint" style="font-size: 10px; letter-spacing: 0.08em;">
+                {{ e.sourceLabel }} · {{ e.kindLabel }} · {{ e.age }}
+              </span>
+              <a
+                v-if="e.url"
+                :href="e.url"
+                target="_blank"
+                rel="noopener"
+                class="block text-ink hover:underline"
+              >{{ e.title }}</a>
+              <p v-else class="text-ink">{{ e.title }}</p>
+              <p v-if="e.excerpt && e.excerpt.slice(0, 40).toLowerCase() !== e.title.slice(0, 40).toLowerCase()" class="mt-0.5 line-clamp-2 text-sm text-mute">
+                {{ e.excerpt }}
+              </p>
+            </div>
+            <ActionLabel @click="dismissEcho(e.key)">Hide</ActionLabel>
+          </li>
+        </ul>
+      </section>
     </template>
 
     <template v-else-if="notFound">
@@ -118,6 +157,7 @@ const { showSuccess, showError } = useToast()
 const item = ref<TasteItem | null>(null)
 const connections = ref<ItemConnection[]>([])
 const relatedItems = ref<RelatedItem[]>([])
+const archiveEchoes = ref<Array<{ key: string; sourceLabel: string; kindLabel: string; title: string; excerpt: string; url: string | null; age: string }>>([])
 const loading = ref(true)
 const notFound = ref(false)
 
@@ -157,6 +197,29 @@ async function load() {
     loading.value = false
   }
   loadRelated()
+  loadEchoes()
+}
+
+async function loadEchoes() {
+  if (!item.value) {
+    archiveEchoes.value = []
+    return
+  }
+  try {
+    const res = await $fetch<{ echoes: typeof archiveEchoes.value }>(`/api/items/${item.value.id}/echoes`)
+    archiveEchoes.value = res?.echoes ?? []
+  } catch {
+    archiveEchoes.value = []
+  }
+}
+
+function dismissEcho(itemKey: string) {
+  archiveEchoes.value = archiveEchoes.value.filter((e) => e.key !== itemKey)
+  if (!item.value) return
+  void $fetch('/api/ekko/feedback', {
+    method: 'POST',
+    body: { action: 'dismiss', itemKey, contextKey: `taste:${item.value.id}` },
+  }).catch(() => {})
 }
 
 async function loadRelated() {

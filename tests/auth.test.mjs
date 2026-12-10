@@ -15,6 +15,7 @@ const OPEN_OR_KEYED = [
   'post /api/ingest/capture-image', // Bearer TASTE_IOS_KEY
   'post /api/ingest/highlight', // Bearer TASTE_INGEST_KEY
   'delete /api/ingest/highlight/:id', // Bearer TASTE_INGEST_KEY
+  'get /api/ingest/items', // Bearer TASTE_EKKO_KEY (read-only for Ekko indexer)
 ]
 
 const sessionGated = listRoutes().filter((r) => !OPEN_OR_KEYED.includes(`${r.method} ${r.route}`))
@@ -27,6 +28,7 @@ test('the route table is the one the clients call', () => {
       'get /api/connections',
       'post /api/connections',
       'delete /api/connections/:id',
+      'post /api/ekko/feedback',
       'get /api/images/:key',
       'options /api/ingest/capture',
       'post /api/ingest/capture',
@@ -34,11 +36,13 @@ test('the route table is the one the clients call', () => {
       'post /api/ingest/enrich',
       'post /api/ingest/highlight',
       'delete /api/ingest/highlight/:id',
+      'get /api/ingest/items',
       'get /api/items',
       'post /api/items',
       'delete /api/items/:id',
       'get /api/items/:id',
       'patch /api/items/:id',
+      'get /api/items/:id/echoes',
       'get /api/items/:id/related',
       'post /api/items/reembed',
       'get /api/refine/pair',

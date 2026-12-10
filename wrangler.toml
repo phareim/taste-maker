@@ -33,7 +33,9 @@ custom_domain = true
 
 [vars]
 NUXT_ALLOWED_USER_EMAILS = "phareim@gmail.com"
+NUXT_EKKO_URL = "https://sleeper.phareim.no/ekko"
 
-# Secrets (wrangler secret put): NVIDIA_API_KEY — NIM embeddings bearer;
-# TASTE_INGEST_KEY — Reader highlight mirror; TASTE_EXTENSION_KEY — Chrome
-# extension; TASTE_IOS_KEY — iOS Share Extension.
+# Secrets (wrangler secret put): GEMINI_API_KEY — embeddings bearer (replaces EOL NIM);
+# NVIDIA_API_KEY — legacy NIM fallback; TASTE_INGEST_KEY — Reader highlight mirror;
+# TASTE_EXTENSION_KEY — Chrome extension; TASTE_IOS_KEY — iOS Share Extension;
+# TASTE_EKKO_KEY — read-only sync for Ekko; NUXT_EKKO_KEY — cross-store echoes on /item/[id].
